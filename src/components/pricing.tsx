@@ -9,92 +9,89 @@ export function Pricing() {
 
   const plans = [
     {
-      name: "Starter Cloud",
+      name: "Starter Blog",
       priceMonthly: 1200,
-      priceYearly: 1000, // Per month
-      desc: "Perfect for local application staging, blogs, and personal projects.",
+      priceYearly: 1000,
+      desc: "Perfect for personal blogs, portfolios, and static business pages.",
       features: [
-        "1 dedicated CPU Core (EPYC)",
-        "20 GB NVMe PCIe Gen4 SSD",
-        "100 GB Premium Bandwidth",
-        "Direct Dhaka BDIX Peering",
+        "1 Website domain",
+        "20 GB Secure SSD Storage",
+        "Free SSL Certificate",
         "Weekly automated backups",
-        "Standard 24/7 support desk",
+        "Standard 24/7 localized support",
+        "1-Click WordPress Setup",
       ],
       isPopular: false,
     },
     {
-      name: "Compute Pro",
+      name: "Growing Business",
       priceMonthly: 3500,
-      priceYearly: 2900, // Per month
-      desc: "Ideal for high-traffic local businesses, e-commerce, and SaaS applications.",
+      priceYearly: 2900,
+      desc: "Ideal for high-traffic local businesses, SaaS, and growing agencies.",
       features: [
-        "4 dedicated CPU Cores (EPYC)",
-        "80 GB NVMe PCIe Gen4 SSD",
-        "500 GB Premium Bandwidth",
-        "10Gbps local Dhaka/CTG peering",
-        "Daily automated backups",
-        "Priority 24/7 localized support",
-        "One-click Node/Next.js setup",
+        "Unlimited website setups",
+        "80 GB Premium SSD Storage",
+        "Free Active SSL & Firewall",
+        "Daily redundant automated backups",
+        "Priority 24/7 phone support",
+        "One-click Node/Next.js setups",
+        "Auto-healing server nodes",
       ],
-      isPopular: true, // Promotes maximum conversions
+      isPopular: true, // Most Popular highlighted card
     },
     {
-      name: "Enterprise Grid",
+      name: "E-Commerce",
       priceMonthly: 8500,
-      priceYearly: 7200, // Per month
-      desc: "Engineered for massive computation pipelines, heavy databases, and AI nodes.",
+      priceYearly: 7200,
+      desc: "Engineered specifically for active online storefronts and dynamic dynamic platforms.",
       features: [
-        "12 dedicated CPU Cores (EPYC)",
-        "250 GB NVMe PCIe Gen4 SSD",
-        "Unthrottled BDIX Bandwidth",
-        "Direct local optical fiber routes",
-        "Hour-by-hour backup snaps",
-        "Dedicated system administrator",
-        "Custom server node configs",
+        "Unlimited website setups",
+        "250 GB Premium SSD Storage",
+        "Advanced DDoS Protection Suite",
+        "Hour-by-hour automated backups",
+        "Dedicated localized help desk",
+        "Fully managed node settings",
+        "Zero-throttling server speeds",
       ],
       isPopular: false,
     },
   ];
 
   return (
-    <section id="pricing-section" className="py-32 px-[5vw] max-w-[90vw] mx-auto bg-background relative z-10">
+    <section id="pricing-section" className="py-24 px-6 max-w-7xl mx-auto bg-transparent relative z-10">
       
-      {/* Dynamic background blurs */}
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[60vw] h-[60vw] bg-accent/5 rounded-full filter blur-[140px] pointer-events-none" />
-
       {/* Pricing Header */}
-      <div className="mb-20 flex flex-col items-center text-center">
-        <span className="font-mono text-xs text-accent uppercase tracking-widest block mb-3">// FLEXIBLE INGESTION PLAN</span>
-        <h2 className="text-4xl md:text-7xl font-display font-bold uppercase tracking-tight">Saleable Plans</h2>
-        <p className="mt-4 text-base text-foreground/60 max-w-md font-sans">
-          Simple, completely transparent billing. Instantly upgrade or downgrade EPYC resource blocks anytime.
+      <div className="mb-20 flex flex-col items-center text-center max-w-xl mx-auto">
+        <span className="font-mono text-xs text-indigo-600 uppercase tracking-widest block mb-2">// SIMPLE PRICING</span>
+        <h2 className="text-3xl md:text-5xl font-display font-extrabold uppercase tracking-tight text-slate-900 leading-none">Transparent Plans</h2>
+        <p className="mt-4 text-sm text-slate-500 font-sans leading-relaxed">
+          No hidden fees. No complicated setups. Upgrade or downgrade EPYC packages anytime.
         </p>
 
         {/* Toggle billing switch */}
-        <div className="mt-12 p-1.5 rounded-full border border-border-subtle bg-foreground/5 flex items-center gap-1">
+        <div className="mt-10 p-1.5 rounded-full border border-slate-200 bg-slate-50 flex items-center gap-1">
           <button
             onClick={() => setBillingPeriod("monthly")}
-            className={`px-6 py-2 rounded-full font-mono text-[10px] uppercase tracking-wider font-bold transition-all duration-300 ${
+            className={`px-6 py-2.5 rounded-full font-sans text-xs font-semibold tracking-wide transition-all duration-300 ${
               billingPeriod === "monthly" 
-                ? "bg-foreground text-background" 
-                : "opacity-60"
+                ? "bg-indigo-600 text-white shadow-md shadow-indigo-600/10" 
+                : "text-slate-500 hover:text-slate-900"
             }`}
-            data-cursor-hover="true"
           >
             Monthly billing
           </button>
           <button
             onClick={() => setBillingPeriod("yearly")}
-            className={`px-6 py-2 rounded-full font-mono text-[10px] uppercase tracking-wider font-bold transition-all duration-300 flex items-center gap-2 ${
+            className={`px-6 py-2.5 rounded-full font-sans text-xs font-semibold tracking-wide transition-all duration-300 flex items-center gap-2 ${
               billingPeriod === "yearly" 
-                ? "bg-foreground text-background" 
-                : "opacity-60"
+                ? "bg-indigo-600 text-white shadow-md shadow-indigo-600/10" 
+                : "text-slate-500 hover:text-slate-900"
             }`}
-            data-cursor-hover="true"
           >
             <span>Yearly billing</span>
-            <span className="bg-accent text-background text-[8px] font-bold px-2 py-0.5 rounded-full">Save 15%</span>
+            <span className={`text-[9px] font-bold px-2 py-0.5 rounded-full ${
+              billingPeriod === "yearly" ? "bg-white text-indigo-600" : "bg-indigo-100 text-indigo-600"
+            }`}>Save 15%</span>
           </button>
         </div>
       </div>
@@ -104,27 +101,26 @@ export function Pricing() {
         {plans.map((plan, i) => (
           <div
             key={i}
-            className={`relative rounded-3xl p-8 border flex flex-col justify-between transition-all duration-500 hover:-translate-y-2 ${
+            className={`relative rounded-3xl p-8 border flex flex-col justify-between transition-all duration-500 hover:-translate-y-2 hover:shadow-2xl ${
               plan.isPopular 
-                ? "border-accent bg-card-bg shadow-[0_30px_60px_var(--glow)] z-10" 
-                : "border-border-subtle bg-card-bg"
+                ? "border-indigo-600 bg-white shadow-2xl z-10 scale-[1.02]" 
+                : "border-slate-100 bg-white"
             }`}
           >
             {plan.isPopular && (
-              <div className="absolute top-0 right-8 -translate-y-1/2 bg-accent text-background font-mono text-[8px] uppercase tracking-widest font-bold px-4 py-1.5 rounded-full shadow-md">
-                RECOMMENDED CORE
+              <div className="absolute top-0 left-1/2 -translate-x-1/2 -translate-y-1/2 bg-indigo-600 text-white font-sans text-[10px] uppercase tracking-widest font-extrabold px-4 py-1.5 rounded-full shadow-md">
+                MOST POPULAR
               </div>
             )}
 
             <div>
-              {/* Plan name & desc */}
-              <span className="font-mono text-[9px] uppercase tracking-widest opacity-60 block mb-2">{plan.isPopular ? "PRO CHOICE" : "CLOUD CORE"}</span>
-              <h3 className="text-2xl font-display font-bold uppercase mb-4">{plan.name}</h3>
-              <p className="text-xs text-foreground/60 font-sans leading-relaxed mb-8">{plan.desc}</p>
+              <span className="font-sans text-xs font-semibold text-indigo-600 block mb-2">{plan.isPopular ? "PRO CHOICE" : "GROWTH TIER"}</span>
+              <h3 className="text-xl md:text-2xl font-display font-extrabold uppercase text-slate-900 mb-3">{plan.name}</h3>
+              <p className="text-xs text-slate-500 font-sans leading-relaxed mb-8">{plan.desc}</p>
 
               {/* Pricing Display */}
-              <div className="flex items-baseline gap-2 mb-8 border-b border-border-subtle pb-6">
-                <span className="text-xs font-mono uppercase tracking-widest opacity-60">৳</span>
+              <div className="flex items-baseline gap-2 mb-8 border-b border-slate-100 pb-6">
+                <span className="text-sm font-semibold text-slate-400">৳</span>
                 <AnimatePresence mode="wait">
                   <motion.span
                     key={billingPeriod}
@@ -132,7 +128,7 @@ export function Pricing() {
                     animate={{ opacity: 1, y: 0 }}
                     exit={{ opacity: 0, y: 15 }}
                     transition={{ duration: 0.25 }}
-                    className="text-5xl font-display font-bold"
+                    className="text-4xl md:text-5xl font-display font-extrabold text-slate-900"
                   >
                     {billingPeriod === "monthly" ? plan.priceMonthly : plan.priceYearly}
                   </motion.span>
@@ -141,28 +137,26 @@ export function Pricing() {
               </div>
 
               {/* Features List */}
-              <ul className="flex flex-col gap-4 text-xs font-sans text-foreground/80 mb-12">
+              <ul className="flex flex-col gap-4 text-xs font-sans text-slate-600 mb-12">
                 {plan.features.map((feature, idx) => (
                   <li key={idx} className="flex gap-3 items-center text-left">
-                    <Check className="w-4 h-4 text-accent shrink-0" />
+                    <Check className="w-4 h-4 text-indigo-600 shrink-0" />
                     <span>{feature}</span>
                   </li>
                 ))}
               </ul>
             </div>
 
-            {/* Buy CTA */}
+            {/* CTA Pill button */}
             <button
-              className={`w-full py-4 rounded-xl font-mono text-xs uppercase tracking-widest font-bold flex justify-center items-center gap-3 transition-all duration-300 ${
+              className={`w-full py-4 rounded-full font-sans text-xs font-bold uppercase tracking-widest flex justify-center items-center gap-3 transition-all duration-300 ${
                 plan.isPopular
-                  ? "bg-accent text-background hover:bg-accent/90"
-                  : "bg-foreground text-background hover:bg-foreground/95"
+                  ? "bg-indigo-600 text-white hover:bg-indigo-700 shadow-md shadow-indigo-600/10"
+                  : "bg-slate-900 text-white hover:bg-slate-800"
               }`}
-              data-cursor-hover="true"
-              data-cursor-label="BUY"
             >
-              <span>Deploy Instant</span>
-              <ArrowRight className="w-3.5 h-3.5" />
+              <span>Start Free Trial</span>
+              <ArrowRight className="w-4 h-4" />
             </button>
 
           </div>

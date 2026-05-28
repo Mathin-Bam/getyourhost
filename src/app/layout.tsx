@@ -1,15 +1,14 @@
 import type { Metadata } from "next";
-import { Inter, Syncopate, JetBrains_Mono } from "next/font/google";
+import { Inter, Plus_Jakarta_Sans } from "next/font/google";
 import "./globals.css";
 import { Providers } from "@/components/providers";
 
 const inter = Inter({ subsets: ["latin"], variable: "--font-inter" });
-const syncopate = Syncopate({ subsets: ["latin"], weight: ["400", "700"], variable: "--font-syncopate" });
-const jetbrains = JetBrains_Mono({ subsets: ["latin"], variable: "--font-mono" });
+const jakarta = Plus_Jakarta_Sans({ subsets: ["latin"], variable: "--font-jakarta" });
 
 export const metadata: Metadata = {
-  title: "GetYourHost | Premium Cloud Infrastructure",
-  description: "The fastest localized SSD cloud hosting in Bangladesh. Ultra-low latency pings, 24/7 support, BDIX local peering.",
+  title: "GetYourHost | Premium Cloud Hosting Made Simple",
+  description: "The fastest, most reliable way to get your business online. Ultra-fast hosting, bank-level security, and 24/7 support.",
 };
 
 export default function RootLayout({
@@ -19,14 +18,14 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" suppressHydrationWarning>
-      <body className={`${inter.variable} ${syncopate.variable} ${jetbrains.variable} antialiased bg-background text-foreground font-sans min-h-screen selection:bg-accent selection:text-background relative overflow-x-hidden`}>
-        {/* Tactile High-Frequency Grain */}
+      <body className={`${inter.variable} ${jakarta.variable} antialiased bg-background text-slate-700 font-sans min-h-screen selection:bg-indigo-600 selection:text-white relative overflow-x-hidden`}>
+        {/* Soft Tactile Paper Grain Overlay */}
         <div className="noise-overlay" />
         
-        {/* Floating Ambient Glowing SaaS Blobs */}
-        <div className="absolute top-[10vh] left-[-10vw] w-[50vw] h-[50vw] bg-accent glow-blob" />
-        <div className="absolute top-[60vh] right-[-10vw] w-[40vw] h-[40vw] bg-accent-secondary glow-blob" />
-        <div className="absolute bottom-[20vh] left-[20vw] w-[45vw] h-[45vw] bg-accent glow-blob" />
+        {/* Soft Ambient Floating SaaS Mesh Gradient Blobs */}
+        <div className="absolute top-[-10vh] left-[-10vw] w-[50vw] h-[50vw] mesh-blob mesh-blob-primary" />
+        <div className="absolute top-[30vh] right-[-10vw] w-[40vw] h-[40vw] mesh-blob mesh-blob-secondary" />
+        <div className="absolute bottom-[10vh] left-[20vw] w-[45vw] h-[45vw] mesh-blob mesh-blob-tertiary" />
 
         <Providers>
           {children}

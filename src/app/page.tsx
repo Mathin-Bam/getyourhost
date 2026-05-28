@@ -1,25 +1,19 @@
 import { Loader } from "@/components/loader";
-import { Cursor } from "@/components/cursor";
 import { Hero } from "@/components/hero";
-import { Marquee } from "@/components/marquee";
-import { Infrastructure3D } from "@/components/infrastructure-3d";
 import { BentoGrid } from "@/components/bento-grid";
 import { Pricing } from "@/components/pricing";
-import { Stats } from "@/components/stats";
 import { Footer } from "@/components/footer";
 
 export default function Home() {
   return (
-    <main className="relative">
+    <main className="relative bg-transparent min-h-screen flex flex-col justify-between">
       <Loader />
-      <Cursor />
       
+      {/* SaaS Content Flow */}
       <Hero />
-      <Marquee />
-      <Infrastructure3D />
       <BentoGrid />
       <Pricing />
-      <Stats />
+      
       <Footer />
     </main>
   );

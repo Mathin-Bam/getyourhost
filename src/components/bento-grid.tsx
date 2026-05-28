@@ -3,7 +3,7 @@
 import { useEffect, useRef } from "react";
 import gsap from "gsap";
 import ScrollTrigger from "gsap/dist/ScrollTrigger";
-import { ShieldCheck, CloudLightning, BadgePercent, LifeBuoy } from "lucide-react";
+import { Sparkles, ShieldAlert, HeartHandshake } from "lucide-react";
 
 export function BentoGrid() {
   const containerRef = useRef<HTMLDivElement>(null);
@@ -14,14 +14,14 @@ export function BentoGrid() {
     }
 
     const ctx = gsap.context(() => {
-      gsap.from(".bento-card", {
+      gsap.from(".outcome-card", {
         scrollTrigger: {
           trigger: containerRef.current,
           start: "top 80%",
         },
-        y: 60,
+        y: 40,
         opacity: 0,
-        duration: 1,
+        duration: 0.8,
         stagger: 0.15,
         ease: "power3.out",
       });
@@ -30,67 +30,58 @@ export function BentoGrid() {
     return () => ctx.revert();
   }, []);
 
-  const benefits = [
+  const outcomes = [
     {
-      title: "99.99% Uptime Guarantee",
-      desc: "Our cloud instances run on highly redundant network paths with automated failover grids, ensuring your localized business stays online around the clock.",
-      icon: <ShieldCheck className="w-8 h-8 text-accent" />,
-      className: "md:col-span-8 md:row-span-2",
+      title: "Click & Launch",
+      desc: "Get your website up and running in minutes. Complete with simple 1-click setup for WordPress, e-commerce storefronts, and portfolios.",
+      icon: <Sparkles className="w-8 h-8 text-indigo-600" />,
+      colorClass: "hover:shadow-indigo-500/10",
     },
     {
-      title: "Automated SSD Snaps",
-      desc: "Daily point-in-time EPYC backups stored securely on isolated hardware segments.",
-      icon: <BadgePercent className="w-6 h-6 text-accent" />,
-      className: "md:col-span-4",
+      title: "Bulletproof Security",
+      desc: "Rest easy knowing your business is fully protected. Standard with free SSL certificates, active spam filters, and daily automated backups.",
+      icon: <ShieldAlert className="w-8 h-8 text-indigo-600" />,
+      colorClass: "hover:shadow-sky-500/10",
     },
     {
-      title: "One-Click Deployments",
-      desc: "Instantly launch Node.js pipelines, Laravel servers, and WordPress in seconds.",
-      icon: <CloudLightning className="w-6 h-6 text-accent" />,
-      className: "md:col-span-4",
-    },
-    {
-      title: "Localized Support 24/7",
-      desc: "Ditch automatic robot chats. Connect directly to expert localized system administrators in Bangladesh anytime, solving your server concerns within minutes.",
-      icon: <LifeBuoy className="w-8 h-8 text-accent" />,
-      className: "md:col-span-8",
+      title: "Always-On Support",
+      desc: "You are never on your own. Connect instantly to our friendly, localized priority support experts who are ready to guide you 24 hours a day.",
+      icon: <HeartHandshake className="w-8 h-8 text-indigo-600" />,
+      colorClass: "hover:shadow-violet-500/10",
     },
   ];
 
   return (
-    <section ref={containerRef} className="py-32 px-[5vw] max-w-[90vw] mx-auto bg-background relative z-10">
+    <section id="outcomes-section" ref={containerRef} className="py-24 px-6 max-w-7xl mx-auto bg-transparent relative z-10">
       
-      {/* Header benefit text */}
-      <div className="mb-20 flex flex-col md:flex-row md:items-end justify-between border-b border-border-subtle pb-8 gap-8">
-        <div>
-          <span className="font-mono text-xs text-accent uppercase tracking-widest block mb-2">// CORPORATE STABILITY</span>
-          <h2 className="text-4xl md:text-7xl font-display font-bold uppercase tracking-tight">Core Benefits</h2>
-        </div>
-        <p className="text-sm font-sans text-foreground/60 max-w-sm leading-relaxed text-left">
-          Tailored to offer the ultimate domestic performance speed, secure isolated hardware profiles, and localized customer support networks.
+      {/* Editorial outcomes header */}
+      <div className="mb-16 text-center max-w-xl mx-auto">
+        <span className="font-mono text-xs text-indigo-600 uppercase tracking-widest block mb-2">// INTUITIVE FEATURES</span>
+        <h2 className="text-3xl md:text-5xl font-display font-extrabold uppercase tracking-tight text-slate-900 leading-none">Designed for Growth</h2>
+        <p className="mt-4 text-sm text-slate-500 font-sans leading-relaxed">
+          Everything your local business needs to expand online, built into a simple, reliable, and trustworthy platform.
         </p>
       </div>
 
-      {/* Grid boxes */}
-      <div className="grid grid-cols-1 md:grid-cols-12 gap-8 auto-rows-[250px]">
-        {benefits.map((benefit, i) => (
+      {/* 3-Column Outcomes Grid */}
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+        {outcomes.map((outcome, i) => (
           <div
             key={i}
-            className={`bento-card relative p-8 rounded-3xl border border-border-subtle bg-card-bg hover:border-accent hover:shadow-[0_0_30px_var(--glow)] transition-all duration-500 overflow-hidden flex flex-col justify-between ${benefit.className}`}
-            data-cursor-hover="true"
-            data-cursor-label="INFO"
+            className={`outcome-card relative p-8 rounded-3xl border border-slate-100 bg-white hover:border-indigo-100 hover:shadow-2xl transition-all duration-500 ${outcome.colorClass} flex flex-col items-start text-left`}
           >
-            <div className="flex justify-between items-start">
-              {benefit.icon}
-              <span className="font-mono text-[9px] uppercase tracking-wider opacity-60">GetYourHost // 2026</span>
+            {/* Elegant Icon circle */}
+            <div className="w-16 h-16 rounded-2xl bg-indigo-50/50 flex items-center justify-center mb-6">
+              {outcome.icon}
             </div>
 
-            <div className="mt-8 text-left">
-              <h3 className="text-xl md:text-2xl font-display font-bold uppercase mb-2">{benefit.title}</h3>
-              <p className="text-xs md:text-sm text-foreground/70 font-sans leading-relaxed max-w-md">
-                {benefit.desc}
-              </p>
-            </div>
+            <h3 className="text-xl font-display font-extrabold uppercase text-slate-900 mb-3">
+              {outcome.title}
+            </h3>
+            
+            <p className="text-sm text-slate-500 font-sans leading-relaxed">
+              {outcome.desc}
+            </p>
           </div>
         ))}
       </div>

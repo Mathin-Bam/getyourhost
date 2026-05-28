@@ -3,15 +3,22 @@
 import { useEffect, useRef, useState } from "react";
 import gsap from "gsap";
 
+const OUTCOME_MESSAGES = [
+  "Preparing your digital storefront...",
+  "Optimizing security protocols...",
+  "Ready for launch."
+];
+
 export function Loader() {
   const containerRef = useRef<HTMLDivElement>(null);
   const [percent, setPercent] = useState(0);
+  const [messageIdx, setMessageIdx] = useState(0);
 
   useEffect(() => {
     // 1. Tick up loading percentage smoothly
     let currentPercent = 0;
     const interval = setInterval(() => {
-      currentPercent += Math.floor(Math.random() * 12) + 4;
+      currentPercent += Math.floor(Math.random() * 15) + 5;
       if (currentPercent >= 100) {
         currentPercent = 100;
         clearInterval(interval);
@@ -19,27 +26,37 @@ export function Loader() {
       setPercent(currentPercent);
     }, 60);
 
+    // 2. Cycle friendly SaaS messages
+    const messageInterval = setInterval(() => {
+      setMessageIdx(prev => (prev + 1) % OUTCOME_MESSAGES.length);
+    }, 800);
+
+    // 3. GSAP Exit Animation when loaded
     const ctx = gsap.context(() => {
       const tl = gsap.timeline();
       
-      // Reveal the brand name smoothly
-      tl.to(".loader-brand-text", {
-        y: 0,
+      tl.to(".loader-content", {
         opacity: 1,
+        y: 0,
         duration: 0.8,
-        ease: "power3.out",
+        ease: "power3.out"
       })
-      // Slide panel out when loaded
       .to(containerRef.current, {
-        yPercent: -100,
-        duration: 1.2,
+        opacity: 0,
+        duration: 0.8,
         ease: "power4.inOut",
-        delay: 0.8, // Allow user to perceive loaded state
+        delay: 1.0, // Wait for percentage and final message perception
+        onComplete: () => {
+          if (containerRef.current) {
+            containerRef.current.style.display = "none";
+          }
+        }
       });
     }, containerRef);
 
     return () => {
       clearInterval(interval);
+      clearInterval(messageInterval);
       ctx.revert();
     };
   }, []);
@@ -47,35 +64,35 @@ export function Loader() {
   return (
     <div 
       ref={containerRef} 
-      className="fixed inset-0 z-[99999] bg-background text-foreground flex flex-col justify-between p-8 md:p-16 pointer-events-auto"
+      className="fixed inset-0 z-[99999] bg-white flex flex-col items-center justify-center p-8 pointer-events-auto"
     >
-      {/* Top micro-meta */}
-      <div className="flex justify-between items-center w-full font-mono text-[10px] uppercase tracking-widest opacity-60">
-        <div>GetYourHost</div>
-        <div>Uptime 99.99% // SLA Verified</div>
-      </div>
-
-      {/* Main Brand Core Masked Reveal */}
-      <div className="w-full text-left my-auto overflow-hidden">
-        <h1 className="text-[12vw] leading-none font-display font-bold uppercase tracking-tighter loader-brand-text translate-y-[100%] opacity-0 select-none">
-          GETYOURHOST
-        </h1>
-      </div>
-
-      {/* Loading bottom row */}
-      <div className="flex flex-col gap-4 w-full">
-        <div className="flex justify-between items-end font-mono text-xs uppercase tracking-wider opacity-80">
-          <span>Initializing Cloud Grid</span>
-          <span>{percent}%</span>
-        </div>
+      <div className="loader-content flex flex-col items-center max-w-sm w-full text-center">
         
-        {/* Progress Bar */}
-        <div className="w-full h-[2px] bg-foreground/10 relative overflow-hidden">
+        {/* Centralized Brand Logo Reveal */}
+        <div className="flex items-center gap-3 mb-8">
+          <div className="w-10 h-10 rounded-2xl bg-indigo-600 flex items-center justify-center shadow-lg shadow-indigo-600/20">
+            <span className="text-white font-display font-extrabold text-xl">g</span>
+          </div>
+          <span className="font-display font-extrabold text-2xl tracking-tight text-slate-900">
+            getyourhost<span className="text-indigo-600">.</span>
+          </span>
+        </div>
+
+        {/* Soft Outcome Messages */}
+        <div className="h-6 overflow-hidden mb-6">
+          <span className="text-sm font-sans font-medium text-slate-500 transition-opacity duration-300">
+            {OUTCOME_MESSAGES[messageIdx]}
+          </span>
+        </div>
+
+        {/* Softly Expanding Progress Bar */}
+        <div className="w-48 h-1 bg-slate-100 rounded-full overflow-hidden relative">
           <div 
-            className="absolute top-0 left-0 h-full bg-accent transition-all duration-100" 
+            className="absolute top-0 left-0 h-full bg-indigo-600 rounded-full transition-all duration-100 ease-out" 
             style={{ width: `${percent}%` }}
           />
         </div>
+
       </div>
     </div>
   );

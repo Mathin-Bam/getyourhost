@@ -13,12 +13,11 @@ if (typeof window !== "undefined") {
 
 export function Providers({ children }: { children: React.ReactNode }) {
   useEffect(() => {
-    // Re-trigger ScrollTrigger on route change or initial load if needed
     ScrollTrigger.refresh();
   }, []);
 
   return (
-    <NextThemesProvider attribute="class" defaultTheme="dark" enableSystem={false}>
+    <NextThemesProvider attribute="class" defaultTheme="light" enableSystem={false}>
       <ReactLenis root options={{ lerp: 0.05, duration: 1.5, smoothWheel: true }}>
         {children}
       </ReactLenis>
