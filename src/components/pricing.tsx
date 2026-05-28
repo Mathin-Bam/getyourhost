@@ -99,12 +99,31 @@ export function Pricing() {
       {/* Pricing Cards Grid */}
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 items-stretch relative">
         {plans.map((plan, i) => (
-          <div
+          <motion.div
             key={i}
-            className={`relative rounded-3xl p-8 border flex flex-col justify-between transition-all duration-500 hover:-translate-y-2 hover:shadow-2xl ${
-              plan.isPopular 
-                ? "border-indigo-600 bg-white shadow-2xl z-10 scale-[1.02]" 
-                : "border-slate-100 bg-white"
+            whileHover="hover"
+            initial="rest"
+            variants={{
+              rest: {
+                y: 0,
+                borderColor: plan.isPopular ? "#4f46e5" : "#f1f5f9",
+                boxShadow: plan.isPopular 
+                  ? "0 25px 50px -12px rgba(0, 0, 0, 0.25)" 
+                  : "0 0px 0px 0px rgba(0,0,0,0)",
+                scale: plan.isPopular ? 1.02 : 1
+              },
+              hover: {
+                y: -8,
+                borderColor: plan.isPopular ? "#4f46e5" : "#c7d2fe", // indigo-200
+                boxShadow: plan.isPopular 
+                  ? "0 25px 50px -12px rgba(99, 102, 241, 0.2)" // shadow-indigo-500/20
+                  : "0 25px 50px -12px rgba(0, 0, 0, 0.25)",
+                scale: plan.isPopular ? 1.02 : 1
+              }
+            }}
+            transition={{ duration: 0.4, ease: "easeOut" }}
+            className={`relative rounded-3xl p-8 border flex flex-col justify-between bg-white ${
+              plan.isPopular ? "z-10" : ""
             }`}
           >
             {plan.isPopular && (
@@ -114,12 +133,26 @@ export function Pricing() {
             )}
 
             <div>
-              <span className="font-sans text-xs font-semibold text-indigo-600 block mb-2">{plan.isPopular ? "PRO CHOICE" : "GROWTH TIER"}</span>
+              <motion.span 
+                className="font-sans text-xs font-semibold text-indigo-600 block mb-2"
+                variants={{
+                  rest: { color: "#4f46e5" }, // indigo-600
+                  hover: { color: "#6366f1" } // indigo-500
+                }}
+              >
+                {plan.isPopular ? "PRO CHOICE" : "GROWTH TIER"}
+              </motion.span>
               <h3 className="text-xl md:text-2xl font-display font-extrabold uppercase text-slate-900 mb-3">{plan.name}</h3>
               <p className="text-xs text-slate-500 font-sans leading-relaxed mb-8">{plan.desc}</p>
 
               {/* Pricing Display */}
-              <div className="flex items-baseline gap-2 mb-8 border-b border-slate-100 pb-6">
+              <motion.div 
+                className="flex items-baseline gap-2 mb-8 border-b pb-6"
+                variants={{
+                  rest: { borderColor: "#f1f5f9" }, // border-slate-100
+                  hover: { borderColor: "#e0e7ff" } // border-indigo-100
+                }}
+              >
                 <span className="text-sm font-semibold text-slate-400">৳</span>
                 <AnimatePresence mode="wait">
                   <motion.span
@@ -134,32 +167,84 @@ export function Pricing() {
                   </motion.span>
                 </AnimatePresence>
                 <span className="text-[10px] font-mono uppercase tracking-widest opacity-60">/ Month</span>
-              </div>
+              </motion.div>
 
               {/* Features List */}
               <ul className="flex flex-col gap-4 text-xs font-sans text-slate-600 mb-12">
                 {plan.features.map((feature, idx) => (
-                  <li key={idx} className="flex gap-3 items-center text-left">
-                    <Check className="w-4 h-4 text-indigo-600 shrink-0" />
-                    <span>{feature}</span>
-                  </li>
+                  <motion.li 
+                    key={idx} 
+                    className="flex gap-3 items-center text-left cursor-default"
+                    whileHover="hover"
+                    initial="rest"
+                  >
+                    <motion.div 
+                      className="w-5 h-5 rounded-full bg-indigo-50 flex items-center justify-center"
+                      variants={{
+                        rest: { scale: 1, backgroundColor: "#eef2ff" },
+                        hover: { scale: 1.15, backgroundColor: "#e0e7ff" }
+                      }}
+                      transition={{ duration: 0.2 }}
+                    >
+                      <Check className="w-3 h-3 text-indigo-600 shrink-0" />
+                    </motion.div>
+                    <motion.span
+                      variants={{
+                        rest: { color: "#475569" },
+                        hover: { color: "#4f46e5" }
+                      }}
+                    >
+                      {feature}
+                    </motion.span>
+                  </motion.li>
                 ))}
               </ul>
             </div>
 
             {/* CTA Pill button */}
-            <button
-              className={`w-full py-4 rounded-full font-sans text-xs font-bold uppercase tracking-widest flex justify-center items-center gap-3 transition-all duration-300 ${
+            <motion.button
+              whileHover="hover"
+              initial="rest"
+              className={`w-full py-4 rounded-full font-sans text-xs font-bold uppercase tracking-widest flex justify-center items-center gap-3 overflow-hidden relative ${
                 plan.isPopular
-                  ? "bg-indigo-600 text-white hover:bg-indigo-700 shadow-md shadow-indigo-600/10"
-                  : "bg-slate-900 text-white hover:bg-slate-800"
+                  ? "bg-indigo-600 text-white shadow-lg shadow-indigo-600/20 hover:bg-indigo-500"
+                  : "bg-slate-900 text-white shadow-md hover:bg-slate-800"
               }`}
             >
-              <span>Start Free Trial</span>
-              <ArrowRight className="w-4 h-4" />
-            </button>
+              <motion.span 
+                className="relative z-10"
+                variants={{
+                  rest: { x: 0 },
+                  hover: { x: -4 }
+                }}
+                transition={{ duration: 0.3 }}
+              >
+                Start Free Trial
+              </motion.span>
+              
+              <motion.div
+                className="relative z-10"
+                variants={{
+                  rest: { x: 0 },
+                  hover: { x: 8 }
+                }}
+                transition={{ duration: 0.3 }}
+              >
+                <ArrowRight className="w-4 h-4" />
+              </motion.div>
+              
+              {/* Shine sweep effect on hover */}
+              <motion.div 
+                className="absolute inset-0 bg-[linear-gradient(90deg,transparent,rgba(255,255,255,0.25),transparent)] z-0"
+                variants={{
+                  rest: { x: "-150%" },
+                  hover: { x: "150%" }
+                }}
+                transition={{ duration: 0.7, ease: "easeInOut" }}
+              />
+            </motion.button>
 
-          </div>
+          </motion.div>
         ))}
       </div>
 
